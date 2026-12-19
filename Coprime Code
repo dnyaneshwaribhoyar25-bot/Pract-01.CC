@@ -1,0 +1,48 @@
+def coprime_pairs(a):
+    if not a:
+        return 0
+    M = max(a)
+
+    freq = [0] * (M + 1)
+    for v in a:
+        freq[v] += 1
+
+    # cnt[d] = number of elements divisible by d
+    cnt = [0] * (M + 1)
+    for d in range(1, M + 1):
+        for k in range(d, M + 1, d):
+            cnt[d] += freq[k]
+
+    # Mobius function by linear sieve
+    mu = [0] * (M + 1)
+    comp = [False] * (M + 1)
+    primes = []
+    if M >= 1:
+        mu[1] = 1
+    for i in range(2, M + 1):
+        if not comp[i]:
+            primes.append(i)
+            mu[i] = -1
+        for p in primes:
+            if i * p > M:
+                break
+            comp[i * p] = True
+            if i % p == 0:
+                mu[i * p] = 0
+                break
+            mu[i * p] = -mu[i]
+
+    ans = 0
+    for d in range(1, M + 1):
+        ans += mu[d] * (cnt[d] * (cnt[d] - 1) // 2)
+    return ans
+
+
+def main():
+    n = int(input("Enter n: "))
+    a = list(map(int, input("Enter elements: ").split()))[:n]
+    print("Number of coprime pairs:", coprime_pairs(a))
+
+
+if __name__ == "__main__":
+    main()

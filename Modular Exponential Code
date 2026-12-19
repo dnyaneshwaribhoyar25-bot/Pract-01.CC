@@ -1,0 +1,24 @@
+#include <bits/stdc++.h>
+using namespace std;
+pair<int,int> twoUnique(const vector<int>& a) {
+    long long X = 0;
+    for (int v : a) X ^= v;      // X = x ^ y
+    long long diff = X & -X;     // lowest set bit
+    int x = 0, y = 0;
+    for (int v : a) {
+        if (v & diff) x ^= v;
+        else y ^= v;
+    }
+    return {min(x, y), max(x, y)};
+}
+int main() {
+    int n;
+    cout << "Enter n: ";
+    cin >> n;
+    vector<int> a(n);
+    cout << "Enter elements: ";
+    for (int &v : a) cin >> v;
+    auto [p, q] = twoUnique(a);
+    cout << "Two unique elements: " << p << " and " << q << endl;
+    return 0;
+}

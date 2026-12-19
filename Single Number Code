@@ -1,0 +1,26 @@
+def two_unique(a):
+    X = 0
+    for v in a:
+        X ^= v              # X = x ^ y
+
+    diff = X & -X           # lowest set bit
+
+    x = y = 0
+    for v in a:
+        if v & diff:
+            x ^= v
+        else:
+            y ^= v
+
+    return min(x, y), max(x, y)
+
+
+def main():
+    n = int(input("Enter n: "))
+    a = list(map(int, input("Enter elements: ").split()))
+    p, q = two_unique(a[:n])
+    print("Two unique elements:", p, "and", q)
+
+
+if __name__ == "__main__":
+    main()
